@@ -2,6 +2,7 @@ package in.sunilpaulmathew.weatherwidget.adapters;
 
 import android.app.Activity;
 import android.appwidget.AppWidgetManager;
+import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -45,14 +46,16 @@ public class LightWidgetAdapter extends RecyclerView.Adapter<LightWidgetAdapter.
 
     @Override
     public void onBindViewHolder(@NonNull LightWidgetAdapter.ViewHolder holder, int position) {
-        if (this.mData.get(position).isSuccess()) {
-            holder.mStatusIcon.setImageDrawable(this.mData.get(position).getWeatherIcon());
-            holder.mTemperature.setText(this.mData.get(position).getTemperatureStatus());
-            holder.mTemperature.setTextColor(this.mData.get(position).getAccentColor(holder.mTemperature.getContext()));
-            holder.mTempUnit.setText(Weather.getTemperatureUnit(holder.mTempUnit.getContext()));
+        WeatherItems weatherItems = this.mData.get(position);
+        Context context = holder.itemView.getContext();
+        if (weatherItems.isSuccess()) {
+            holder.mStatusIcon.setImageDrawable(weatherItems.getWeatherIcon());
+            holder.mTemperature.setText(weatherItems.getTemperatureStatus());
+            holder.mTemperature.setTextColor(weatherItems.getAccentColor(context));
+            holder.mTempUnit.setText(Weather.getTemperatureUnit(context));
         } else {
-            holder.mTemperature.setText(holder.mTemperature.getContext().getString(R.string.weather_status_failed));
-            holder.mTemperature.setTextColor(ContextCompat.getColor(holder.mTemperature.getContext(), R.color.color_red));
+            holder.mTemperature.setText(context.getString(R.string.weather_status_failed));
+            holder.mTemperature.setTextColor(ContextCompat.getColor(context, R.color.color_red));
             holder.mStatusIcon.setVisibility(View.GONE);
             holder.mTempUnit.setVisibility(View.GONE);
         }

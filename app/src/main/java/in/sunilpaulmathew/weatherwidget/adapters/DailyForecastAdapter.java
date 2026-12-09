@@ -1,5 +1,6 @@
 package in.sunilpaulmathew.weatherwidget.adapters;
 
+import android.content.Context;
 import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -41,15 +42,17 @@ public class DailyForecastAdapter extends RecyclerView.Adapter<DailyForecastAdap
 
     @Override
     public void onBindViewHolder(@NonNull DailyForecastAdapter.ViewHolder holder, int position) {
-        holder.mStatusIcon.setImageDrawable(this.mData.get(position).getWeatherIcon(this.mData.get(position).getDayOrNight(), holder.mStatusIcon.getContext()));
+        ForecastItems forecastItems = this.mData.get(position);
+        Context context = holder.itemView.getContext();
+        holder.mStatusIcon.setImageDrawable(forecastItems.getWeatherIcon(forecastItems.getDayOrNight(), context));
         holder.mDay.setText(Weather.getFormattedDay(Calendar.getInstance().get(Calendar.DAY_OF_WEEK) + position));
-        holder.mDate.setText(position == 0 ? holder.mDate.getContext().getString(R.string.today) : this.mData.get(position).getDate());
+        holder.mDate.setText(position == 0 ? holder.mDate.getContext().getString(R.string.today) : forecastItems.getDate());
         holder.mDate.setTypeface(null, position == 0 ? Typeface.BOLD_ITALIC : Typeface.BOLD);
-        holder.mTemperature.setText(this.mData.get(position).getDailyTemp());
-        holder.mTemperature.setTextColor(this.mData.get(position).getAccentColor(false, holder.mTemperature.getContext()));
-        holder.mTemperatureUnit.setText(Weather.getTemperatureUnit(holder.mTemperatureUnit.getContext()));
-        holder.mUVIndex.setText(this.mData.get(position).getUVIndex(holder.mUVIndex.getContext()));
-        holder.mWeatherStatus.setText(this.mData.get(position).getWeatherStatus(holder.mStatusIcon.getContext()));
+        holder.mTemperature.setText(forecastItems.getDailyTemp());
+        holder.mTemperature.setTextColor(forecastItems.getAccentColor(false, context));
+        holder.mTemperatureUnit.setText(Weather.getTemperatureUnit(context));
+        holder.mUVIndex.setText(forecastItems.getUVIndex(context));
+        holder.mWeatherStatus.setText(forecastItems.getWeatherStatus(context));
     }
 
     @Override

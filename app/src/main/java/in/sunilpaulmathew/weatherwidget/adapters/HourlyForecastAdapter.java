@@ -1,5 +1,6 @@
 package in.sunilpaulmathew.weatherwidget.adapters;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -39,11 +40,13 @@ public class HourlyForecastAdapter extends RecyclerView.Adapter<HourlyForecastAd
 
     @Override
     public void onBindViewHolder(@NonNull HourlyForecastAdapter.ViewHolder holder, int position) {
-        holder.mStatusIcon.setImageDrawable(this.mData.get(position).getWeatherIcon(this.mData.get(position).getDayOrNight(), holder.mStatusIcon.getContext()));
-        holder.mDate.setText(this.mData.get(position).getTime());
-        holder.mTemperature.setText(this.mData.get(position).getHourlyTemp());
-        holder.mTemperature.setTextColor(this.mData.get(position).getAccentColor(false, holder.mTemperature.getContext()));
-        holder.mTemperatureUnit.setText(Weather.getTemperatureUnit(holder.mTemperatureUnit.getContext()));
+        ForecastItems forecastItems = this.mData.get(position);
+        Context context = holder.itemView.getContext();
+        holder.mStatusIcon.setImageDrawable(forecastItems.getWeatherIcon(forecastItems.getDayOrNight(), context));
+        holder.mDate.setText(forecastItems.getTime());
+        holder.mTemperature.setText(forecastItems.getHourlyTemp());
+        holder.mTemperature.setTextColor(forecastItems.getAccentColor(false, context));
+        holder.mTemperatureUnit.setText(Weather.getTemperatureUnit(context));
     }
 
     @Override

@@ -1,5 +1,6 @@
 package in.sunilpaulmathew.weatherwidget.adapters;
 
+import android.content.Context;
 import android.graphics.Paint;
 import android.os.Build;
 import android.view.LayoutInflater;
@@ -43,29 +44,31 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
 
     @Override
     public void onBindViewHolder(@NonNull SettingsAdapter.ViewHolder holder, int position) {
-        if (Utils.isAmoledBlackEnabled(holder.mCard.getContext())) {
-            holder.mCard.setCardBackgroundColor(Utils.getColor(R.color.color_black, holder.mCard.getContext()));
+        SettingsItems settingsItems = this.data.get(position);
+        Context context = holder.itemView.getContext();
+        if (Utils.isAmoledBlackEnabled(context)) {
+            holder.mCard.setCardBackgroundColor(Utils.getColor(R.color.color_black, context));
         }
-        holder.mIcon.setImageDrawable(this.data.get(position).getIcon());
-        holder.mTitle.setText(this.data.get(position).getTitle());
-        holder.mDescription.setText(this.data.get(position).getDescription());
+        holder.mIcon.setImageDrawable(settingsItems.getIcon());
+        holder.mTitle.setText(settingsItems.getTitle());
+        holder.mDescription.setText(settingsItems.getDescription());
         if (position == 1 || position == 2 || position == 3 || position == 6) {
             holder.mChecked.setVisibility(View.VISIBLE);
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !Utils.isDarkTheme(holder.mChecked.getContext()) && position == 1) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !Utils.isDarkTheme(context) && position == 1) {
                 holder.mTitle.setPaintFlags(Paint.STRIKE_THRU_TEXT_FLAG);
                 holder.mDescription.setPaintFlags(Paint.STRIKE_THRU_TEXT_FLAG);
             }
             if (position == 6) {
-                holder.mChecked.setChecked(Utils.getBoolean("transparentBackground", false, holder.mChecked.getContext()));
+                holder.mChecked.setChecked(Utils.getBoolean("transparentBackground", false, context));
             } else if (position == 3) {
                 holder.mChecked.setChecked(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ? !Utils.isNotificationAccessDenied(
-                        holder.mChecked.getContext()) && Utils.getBoolean("weatherAlerts", false, holder.mChecked.getContext())
-                        : Utils.getBoolean("weatherAlerts", false, holder.mChecked.getContext()));
+                        context) && Utils.getBoolean("weatherAlerts", false, context)
+                        : Utils.getBoolean("weatherAlerts", false, context));
             } else if (position == 2) {
-                holder.mChecked.setChecked(!Utils.isLocationAccessDenied(holder.mChecked.getContext()) && Utils.getBoolean("useGPS",
-                        true, holder.mChecked.getContext()));
+                holder.mChecked.setChecked(!Utils.isLocationAccessDenied(context) && Utils.getBoolean("useGPS",
+                        true, context));
             } else {
-                holder.mChecked.setChecked(Utils.isAmoledBlackEnabled(holder.mChecked.getContext()));
+                holder.mChecked.setChecked(Utils.isAmoledBlackEnabled(context));
             }
         } else {
             holder.mChecked.setVisibility(View.GONE);

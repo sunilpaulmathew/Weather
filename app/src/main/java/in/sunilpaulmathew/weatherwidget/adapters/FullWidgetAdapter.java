@@ -2,6 +2,7 @@ package in.sunilpaulmathew.weatherwidget.adapters;
 
 import android.app.Activity;
 import android.appwidget.AppWidgetManager;
+import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -48,16 +49,18 @@ public class FullWidgetAdapter extends RecyclerView.Adapter<FullWidgetAdapter.Vi
 
     @Override
     public void onBindViewHolder(@NonNull FullWidgetAdapter.ViewHolder holder, int position) {
-        if (this.mData.get(position).isSuccess()) {
-            holder.mStatusIcon.setImageDrawable(this.mData.get(position).getWeatherIcon());
-            holder.mTemperature.setText(this.mData.get(position).getTemperatureStatus());
-            holder.mTemperature.setTextColor(this.mData.get(position).getAccentColor(holder.mTemperature.getContext()));
-            holder.mWeatherStatus.setText(this.mData.get(position).getWeatherStatus());
-            holder.mTempUnit.setText(Weather.getTemperatureUnit(holder.mTempUnit.getContext()));
+        WeatherItems weatherItems = this.mData.get(position);
+        Context context = holder.itemView.getContext();
+        if (weatherItems.isSuccess()) {
+            holder.mStatusIcon.setImageDrawable(weatherItems.getWeatherIcon());
+            holder.mTemperature.setText(weatherItems.getTemperatureStatus());
+            holder.mTemperature.setTextColor(weatherItems.getAccentColor(context));
+            holder.mWeatherStatus.setText(weatherItems.getWeatherStatus());
+            holder.mTempUnit.setText(Weather.getTemperatureUnit(context));
             holder.mErrorStatus.setVisibility(View.GONE);
         } else {
-            holder.mErrorStatus.setText(holder.mErrorStatus.getContext().getString(R.string.weather_status_failed));
-            holder.mErrorStatus.setTextColor(ContextCompat.getColor(holder.mErrorStatus.getContext(), R.color.color_red));
+            holder.mErrorStatus.setText(context.getString(R.string.weather_status_failed));
+            holder.mErrorStatus.setTextColor(ContextCompat.getColor(context, R.color.color_red));
             holder.mTemperature.setVisibility(View.GONE);
             holder.mWeatherStatus.setVisibility(View.GONE);
             holder.mTempUnit.setVisibility(View.GONE);

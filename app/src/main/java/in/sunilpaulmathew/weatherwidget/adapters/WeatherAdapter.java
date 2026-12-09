@@ -2,6 +2,7 @@ package in.sunilpaulmathew.weatherwidget.adapters;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -54,79 +55,82 @@ public class WeatherAdapter extends RecyclerView.Adapter<WeatherAdapter.ViewHold
     @SuppressLint("SetTextI18n")
     @Override
     public void onBindViewHolder(@NonNull WeatherAdapter.ViewHolder holder, int position) {
-        if (this.mData.get(position).isSuccess()) {
-            holder.mStatusIcon.setImageDrawable(this.mData.get(position).getWeatherIcon());
-            if (this.mData.get(position).getCity() != null) {
-                if (this.mData.get(position).getCity().contains(",")) {
-                    holder.mLocation.setText(this.mData.get(position).getCity().split(",")[0]);
+        WeatherItems weatherItems = this.mData.get(position);
+        Context context = holder.itemView.getContext();
+        if (weatherItems.isSuccess()) {
+            holder.mStatusIcon.setImageDrawable(weatherItems.getWeatherIcon());
+            if (weatherItems.getCity() != null) {
+                if (weatherItems.getCity().contains(",")) {
+                    holder.mLocation.setText(weatherItems.getCity().split(",")[0]);
                 } else {
-                    holder.mLocation.setText(this.mData.get(position).getCity());
+                    holder.mLocation.setText(weatherItems.getCity());
                 }
-                holder.mLocation.setTextColor(this.mData.get(position).getAccentColor(holder.mLocation.getContext()));
-                holder.mTimeZone.setText(this.mData.get(position).getTimeZone());
+                holder.mLocation.setTextColor(weatherItems.getAccentColor(context));
+                holder.mTimeZone.setText(weatherItems.getTimeZone());
             } else {
                 holder.mLocation.setVisibility(View.GONE);
                 holder.mTimeZone.setVisibility(View.GONE);
             }
-            holder.mPrecipitation.setText(this.mData.get(position).getPrecipitation(holder.mPrecipitation.getContext()));
-            holder.mSunrise.setText(this.mData.get(position).getSunriseTime());
-            holder.mSunrise.setTextColor(this.mData.get(position).getAccentColor(holder.mSunrise.getContext()));
-            holder.mSunset.setText(this.mData.get(position).getSunsetTime());
-            holder.mSunset.setTextColor(this.mData.get(position).getAccentColor(holder.mSunset.getContext()));
-            holder.mTemperature.setText(this.mData.get(position).getTemperatureStatus());
-            holder.mTemperature.setTextColor(this.mData.get(position).getAccentColor(holder.mTemperature.getContext()));
-            holder.mTempUnit.setText(Weather.getTemperatureUnit(holder.mTempUnit.getContext()));
-            holder.mTempApparent.setText(this.mData.get(position).getApparentTemperature());
-            holder.mWeatherStatus.setText(this.mData.get(position).getWeatherStatus());
-            holder.mWindSpeed.setText(this.mData.get(position).getWindSpeed());
-            holder.mAirPressure.setText(this.mData.get(position).getAirPressure());
-            holder.mHumidity.setText(this.mData.get(position).getHumidity());
-            holder.mVisibility.setText(this.mData.get(position).getVisibility());
-            holder.mRecyclerViewDaily.setLayoutManager(new LinearLayoutManager(holder.mRecyclerViewHourly.getContext(), Utils.isLandscapeMode(holder.mRecyclerViewHourly.getContext()) ? LinearLayoutManager.HORIZONTAL : LinearLayoutManager.VERTICAL, false));
-            holder.mRecyclerViewDaily.addItemDecoration(new DividerItemDecoration(holder.mRecyclerViewDaily.getContext(), DividerItemDecoration.VERTICAL));
+            holder.mPrecipitation.setText(weatherItems.getPrecipitation(context));
+            holder.mSunrise.setText(weatherItems.getSunriseTime());
+            holder.mSunrise.setTextColor(weatherItems.getAccentColor(context));
+            holder.mSunset.setText(weatherItems.getSunsetTime());
+            holder.mSunset.setTextColor(weatherItems.getAccentColor(context));
+            holder.mTemperature.setText(weatherItems.getTemperatureStatus());
+            holder.mTemperature.setTextColor(weatherItems.getAccentColor(context));
+            holder.mTempUnit.setText(Weather.getTemperatureUnit(context));
+            holder.mTempApparent.setText(weatherItems.getApparentTemperature());
+            holder.mWeatherStatus.setText(weatherItems.getWeatherStatus());
+            holder.mWindSpeed.setText(weatherItems.getWindSpeed());
+            holder.mAirPressure.setText(weatherItems.getAirPressure());
+            holder.mHumidity.setText(weatherItems.getHumidity());
+            holder.mVisibility.setText(weatherItems.getVisibility());
+            holder.mRecyclerViewDaily.setLayoutManager(new LinearLayoutManager(context, Utils.isLandscapeMode(context) ? LinearLayoutManager.HORIZONTAL : LinearLayoutManager.VERTICAL, false));
+            holder.mRecyclerViewDaily.addItemDecoration(new DividerItemDecoration(context, DividerItemDecoration.VERTICAL));
 
-            holder.mRecyclerViewDaily.setAdapter(new DailyForecastAdapter(this.mData.get(position).getDailyForecastItems(), (dailyPosition, view) ->
-                    new DailyForecastDialog(this.mData.get(position).getDailyForecastItems().get(dailyPosition), dailyPosition, holder.mRecyclerViewDaily.getContext())));
+            holder.mRecyclerViewDaily.setAdapter(new DailyForecastAdapter(weatherItems.getDailyForecastItems(), (dailyPosition, view) ->
+                    new DailyForecastDialog(weatherItems.getDailyForecastItems().get(dailyPosition), dailyPosition, context)));
 
-            holder.mRecyclerViewHourly.setLayoutManager(new LinearLayoutManager(holder.mRecyclerViewHourly.getContext(), LinearLayoutManager.HORIZONTAL, false));
+            holder.mRecyclerViewHourly.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false));
 
-            holder.mRecyclerViewHourly.setAdapter(new HourlyForecastAdapter(this.mData.get(position).getHourlyForecastItems(),forecastItem ->
-                    new HourlyForecastDialog(forecastItem, holder.mRecyclerViewHourly.getContext())));
+            holder.mRecyclerViewHourly.setAdapter(new HourlyForecastAdapter(weatherItems.getHourlyForecastItems(),forecastItem ->
+                    new HourlyForecastDialog(forecastItem, context)));
 
             holder.mMenu.setOnClickListener(v -> {
+                Context viewContext = v.getContext();
                 List<MenuItems> itemsList = new ArrayList<>();
                 itemsList.add(new MenuItems(R.string.edit_location, R.drawable.ic_edit, 0));
                 itemsList.add(new MenuItems(R.string.preferences, R.drawable.ic_settings, 1));
                 itemsList.add(new MenuItems(R.string.about, R.drawable.ic_info, 2));
 
-                new MenuDialog(itemsList, v.getContext()) {
+                new MenuDialog(itemsList, viewContext) {
                     @Override
                     public void onCommandSelected(int position) {
                         switch (position) {
                             case 0:
-                                if (Utils.getBoolean("gpsAllowed", false, v.getContext()) && Utils.isGPSEnabled(v.getContext())) {
-                                    Utils.toast(v.getContext().getString(R.string.edit_location_warning), v.getContext()).show();
+                                if (Utils.getBoolean("gpsAllowed", false, viewContext) && Utils.isGPSEnabled(viewContext)) {
+                                    Utils.toast(viewContext.getString(R.string.edit_location_warning), viewContext).show();
                                 } else {
-                                    Intent initialize = new Intent(v.getContext(), InitializeActivity.class);
+                                    Intent initialize = new Intent(viewContext, InitializeActivity.class);
                                     initialize.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                    v.getContext().startActivity(initialize);
+                                    viewContext.startActivity(initialize);
                                     mActivity.finish();
                                 }
                                 break;
                             case 1:
-                                Intent settings = new Intent(v.getContext(), SettingsActivity.class);
-                                v.getContext().startActivity(settings);
+                                Intent settings = new Intent(viewContext, SettingsActivity.class);
+                                viewContext.startActivity(settings);
                                 break;
                             case 2:
-                                new AboutDialog(v.getContext());
+                                new AboutDialog(viewContext);
                                 break;
                         }
                     }
                 };
             });
         } else {
-            holder.mLocation.setText(holder.mLocation.getContext().getString(R.string.weather_status_failed));
-            holder.mLocation.setTextColor(Utils.getColor(R.color.color_black, holder.mLocation.getContext()));
+            holder.mLocation.setText(context.getString(R.string.weather_status_failed));
+            holder.mLocation.setTextColor(Utils.getColor(R.color.color_black, context));
             holder.mForecastTitleCard.setVisibility(View.GONE);
             holder.mSunrise.setVisibility(View.GONE);
             holder.mSunset.setVisibility(View.GONE);
