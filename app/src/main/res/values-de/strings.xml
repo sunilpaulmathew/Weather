@@ -72,4 +72,14 @@
     <string name="wind_speed">"Windgeschwindigkeit: %s km/h"</string>
     <string name="translations">"Übersetzungen"</string>
     <string name="translations_summary">"Hilf mir, diese App zu übersetzen. Klicke hier um zum POEditor-Übersetzungsprojekt zu gelangen"</string>
+    <string name="network_connection_failed">"Netzwerkverbindung fehlgeschlagen. Abbruch…"</string>
+    <string name="uv_index_alert_high">"Vermeide, Dich über Mittag draußen aufzuhalten! Suche Schatten! Bekleidung, Sonnenschutz und Kopfbedeckung sind ein Muss!"</string>
+    <string name="uv_index_alert_medium">"Suche Schatten zur Mittagszeit! Shirt über, Creme drauf, Hut auf!"</string>
+    <string name="uv_index_alert_title">"UV-Index-Warnung für %s"</string>
+    <string name="uv_index_alert_safe">"Du kannst Dich beruhigt des Draußenseins erfreuen!"</string>
+    <string name="weather_expected_title">"Erwartete Wetterbedingungen am %s:"</string>
+    <string name="amoled_black">"AMOLED-Schwarz"</string>
+    <string name="amoled_black_message">"Diese Option setzt mindestens Android S (API 31) und systemweites dunkles Design voraus."</string>
+    <string name="amoled_black_summary">"Verwende AMOLED-Schwarz bei dunklem Design"</string>
+    <string name="apply">"Anwenden"</string>
 </resources>
