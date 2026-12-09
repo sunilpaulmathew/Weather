@@ -1,0 +1,4 @@
+• Added extra details to search results to easily distinguish cities and towns with the same name.
+• Optimized the main weather screen for horizontal viewing on phones and tablets.
+• Added full Ukrainian localization and updated German translations.
+• General performance and stability enhancements.

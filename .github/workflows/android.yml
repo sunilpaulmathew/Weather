@@ -3,6 +3,7 @@ name: Android CI
 on:
   push:
     branches: [ "master" ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ "master" ]
 
@@ -31,6 +32,9 @@ jobs:
       - name: Run unit tests
         run: ./gradlew test
 
+      # ---------------------------------------------------------
+      # 1. SIGNED APK (Runs on every push to master AND v* tags)
+      # ---------------------------------------------------------
       - name: Decode signing keystore
         if: github.event_name == 'push'
         env:
@@ -55,9 +59,23 @@ jobs:
         if: always()
         run: rm -f app/signing_cert.p12
 
-      - name: Upload APK Release - ${{ env.repository_name }}
+      - name: Upload Signed APK - ${{ env.repository_name }}
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.repository_name }}-${{ env.date_today }}-release
+          name: ${{ env.repository_name }}-${{ env.date_today }}-signed-release
           path: app/build/outputs/apk/release/*.apk
+
+      # ---------------------------------------------------------
+      # 2. UNSIGNED APK (Runs ONLY when pushing a v* tag)
+      # ---------------------------------------------------------
+      - name: Build unsigned release APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: ./gradlew assembleRelease
+
+      - name: Upload Unsigned APK Artifact - ${{ env.repository_name }}
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.repository_name }}-${{ github.ref_name }}-unsigned-release
+          path: app/build/outputs/apk/release/*-unsigned.apk
