@@ -7,11 +7,13 @@ import java.io.Serializable;
  */
 public class LocationItems implements Serializable {
 
-    private final String mCity, mCountry, mLatitude, mLongitude;
+    private final String mAdmin1, mAdmin3, mCity, mCountry, mLatitude, mLongitude;
 
-    public LocationItems(String city, String country, String latitude, String longitude) {
+    public LocationItems(String city, String country, String admin1, String admin3, String latitude, String longitude) {
         this.mCity = city;
         this.mCountry = country;
+        this.mAdmin1 = admin1;
+        this.mAdmin3 = admin3;
         this.mLatitude = latitude;
         this.mLongitude = longitude;
     }
@@ -21,7 +23,16 @@ public class LocationItems implements Serializable {
     }
 
     public String getLocation() {
-        return mCity + ", " + mCountry;
+        StringBuilder sb = new StringBuilder();
+        sb.append(mCity).append(", ");
+        if (mAdmin3 != null) {
+            sb.append(mAdmin3).append(", ");
+        }
+        if (mAdmin1 != null) {
+            sb.append(mAdmin1).append(", ");
+        }
+        sb.append(mCountry);
+        return sb.toString().trim();
     }
 
     public String getLatitude() {

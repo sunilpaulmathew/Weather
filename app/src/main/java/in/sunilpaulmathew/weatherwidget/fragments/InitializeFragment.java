@@ -111,6 +111,8 @@ public class InitializeFragment extends Fragment {
                                                 mData.add(new LocationItems(
                                                         mResults.getJSONObject(i).getString("name"),
                                                         mResults.getJSONObject(i).getString("country"),
+                                                        mResults.getJSONObject(i).getString("admin1"),
+                                                        mResults.getJSONObject(i).getString("admin3"),
                                                         mResults.getJSONObject(i).getString("latitude"),
                                                         mResults.getJSONObject(i).getString("longitude"))
                                                 );
