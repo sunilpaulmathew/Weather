@@ -42,8 +42,7 @@ public class SettingsActivity extends BaseActivity {
             mMainLayout.setBackgroundColor(Utils.getColor(R.color.color_black, this));
         }
 
-        mRecyclerView.setLayoutManager(new GridLayoutManager(this, Utils.getOrientation(
-                this)  == Configuration.ORIENTATION_LANDSCAPE ? 2 : 1));
+        mRecyclerView.setLayoutManager(new GridLayoutManager(this, Utils.isLandscapeMode(this) ? 2 : 1));
 
         mRecyclerView.setAdapter(new SettingsAdapter(getData(), (position) -> {
             if (getData().get(position).getUrl() != null) {

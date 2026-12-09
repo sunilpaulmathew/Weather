@@ -1,0 +1,175 @@
+<RelativeLayout
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="center"
+    android:gravity="center" >
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start" >
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:orientation="vertical" >
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_margin="15dp"
+                app:cardCornerRadius="15dp" >
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical" >
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/location_summary_search"
+                        android:textColor="?attr/colorPrimary"
+                        android:layout_gravity="center"
+                        android:layout_margin="10dp"
+                        android:clickable="false"
+                        android:textStyle="bold"
+                        android:textSize="20sp" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        app:strokeColor="?attr/colorPrimary"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="15dp" >
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/location"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start|center"
+                            android:inputType="textMultiLine"
+                            android:gravity="center_vertical"
+                            android:hint="@string/location"
+                            android:imeOptions="actionSend"
+                            android:cursorVisible="true"
+                            android:background="@null"
+                            android:padding="10dp"
+                            android:maxLines="1" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recycler_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center"
+                        android:layout_marginStart="15dp"
+                        android:visibility="gone" />
+                </androidx.appcompat.widget.LinearLayoutCompat>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_margin="15dp"
+                app:cardCornerRadius="15dp" >
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical" >
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/location_summary_manual"
+                        android:textColor="?attr/colorPrimary"
+                        android:layout_gravity="center"
+                        android:layout_margin="15dp"
+                        android:clickable="false"
+                        android:textStyle="bold"
+                        android:textSize="20sp"
+                        android:gravity="center" />
+
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:weightSum="2" >
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_height="wrap_content"
+                            android:layout_width="match_parent"
+                            app:strokeColor="?attr/colorPrimary"
+                            android:layout_margin="10dp"
+                            app:cardCornerRadius="15dp"
+                            android:layout_weight="1" >
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/latitude"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="start|center"
+                                android:inputType="textMultiLine"
+                                android:gravity="center_vertical"
+                                android:hint="@string/latitude"
+                                android:imeOptions="actionSend"
+                                android:cursorVisible="true"
+                                android:background="@null"
+                                android:padding="10dp"
+                                android:maxLines="1" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_height="wrap_content"
+                            android:layout_width="match_parent"
+                            app:strokeColor="?attr/colorPrimary"
+                            android:layout_margin="10dp"
+                            app:cardCornerRadius="15dp"
+                            android:layout_weight="1" >
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/longitude"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="start|center"
+                                android:inputType="textMultiLine"
+                                android:gravity="center_vertical"
+                                android:hint="@string/longitude"
+                                android:imeOptions="actionSend"
+                                android:cursorVisible="true"
+                                android:background="@null"
+                                android:padding="10dp"
+                                android:maxLines="1" />
+                        </com.google.android.material.card.MaterialCardView>
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/apply_button"
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content"
+                        android:layout_gravity="end|bottom"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_marginHorizontal="15dp"
+                        android:layout_marginVertical="5dp"
+                        android:textStyle="bold|italic"
+                        app:icon="@drawable/ic_select"
+                        android:text="@string/apply"
+                        android:gravity="center|end"
+                        app:iconGravity="textStart"
+                        android:textSize="15sp" />
+                </androidx.appcompat.widget.LinearLayoutCompat>
+            </com.google.android.material.card.MaterialCardView>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+    </androidx.core.widget.NestedScrollView>
+</RelativeLayout>

@@ -67,6 +67,10 @@ public class Utils {
         return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
     }
 
+    public static boolean isLandscapeMode(Context context) {
+        return context.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+    }
+
     public static boolean isLocationAccessDenied(Context context) {
         return ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
                 ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED;
@@ -100,10 +104,6 @@ public class Utils {
 
     public static int getColor(int color, Context context) {
         return ContextCompat.getColor(context, color);
-    }
-
-    public static int getOrientation(Activity activity) {
-        return activity.isInMultiWindowMode() ? Configuration.ORIENTATION_PORTRAIT : activity.getResources().getConfiguration().orientation;
     }
 
     public static long getLong(String name, long defaults, Context context) {

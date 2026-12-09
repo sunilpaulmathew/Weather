@@ -82,7 +82,7 @@ public class WeatherAdapter extends RecyclerView.Adapter<WeatherAdapter.ViewHold
             holder.mAirPressure.setText(this.mData.get(position).getAirPressure());
             holder.mHumidity.setText(this.mData.get(position).getHumidity());
             holder.mVisibility.setText(this.mData.get(position).getVisibility());
-            holder.mRecyclerViewDaily.setLayoutManager(new LinearLayoutManager(holder.mRecyclerViewHourly.getContext()));
+            holder.mRecyclerViewDaily.setLayoutManager(new LinearLayoutManager(holder.mRecyclerViewHourly.getContext(), Utils.isLandscapeMode(holder.mRecyclerViewHourly.getContext()) ? LinearLayoutManager.HORIZONTAL : LinearLayoutManager.VERTICAL, false));
             holder.mRecyclerViewDaily.addItemDecoration(new DividerItemDecoration(holder.mRecyclerViewDaily.getContext(), DividerItemDecoration.VERTICAL));
 
             holder.mRecyclerViewDaily.setAdapter(new DailyForecastAdapter(this.mData.get(position).getDailyForecastItems(), (dailyPosition, view) ->
